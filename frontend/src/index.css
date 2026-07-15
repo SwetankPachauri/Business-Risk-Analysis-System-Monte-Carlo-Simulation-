@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-bg text-text-primary;
+    font-feature-settings: "tnum" 1;
+  }
+  ::selection {
+    background-color: #00e5ff33;
+  }
+  /* Visible keyboard focus everywhere -- institutional software still has
+     to be operable without a mouse. */
+  :focus-visible {
+    outline: 1px solid #00e5ff;
+    outline-offset: 2px;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #232323;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2e2e2e;
+  }
+}
+
+@layer utilities {
+  /* All numeric/data values render in mono with tabular figures -- the
+     defining visual convention of a trading terminal. Labels stay in the
+     tracked-uppercase sans below. */
+  .font-data {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-feature-settings: "tnum" 1;
+  }
+  .label-eyebrow {
+    @apply font-sans text-2xs font-medium uppercase tracking-widest text-text-secondary;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
